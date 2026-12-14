@@ -1,0 +1,19 @@
+services:
+  api:
+    build:
+      context: ../mevent-api
+      dockerfile: ../mevent-infra/Dockerfile.api
+    ports:
+      - "127.0.0.1:8787:8787"
+    read_only: true
+    cap_drop:
+      - ALL
+    security_opt:
+      - no-new-privileges:true
+    pids_limit: 64
+    mem_limit: 256m
+    healthcheck:
+      test: ["CMD","node","-e","fetch('http://127.0.0.1:8787/health').then(r=>{if(!r.ok)process.exitCode=1}).catch(()=>process.exitCode=1)"]
+      interval: 3s
+      timeout: 3s
+      retries: 10

@@ -1,1 +1,2 @@
-# mevent-infra
+# Mevent Infrastructure
+Local development container, not a production deployment. Clone mevent-api at commit 643969b6c97119df09127c42c334a0186417cd36 into ../mevent-api (relative to this repo). With Docker and Compose installed, run docker compose up --build; curl http://127.0.0.1:8787/health . The container uses an unprivileged user, read-only filesystem, dropped capabilities and a loopback-only host port. The API has no public authentication; do not expose it externally. Stop with docker compose down. CI builds and smoke-tests the local container on a disposable runner.

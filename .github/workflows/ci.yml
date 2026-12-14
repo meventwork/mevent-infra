@@ -1,0 +1,27 @@
+name: Local container smoke test
+on:
+  push:
+  pull_request:
+permissions:
+  contents: read
+jobs:
+  smoke:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          path: mevent-infra
+      - uses: actions/checkout@v4
+        with:
+          repository: meventwork/mevent-api
+          ref: 643969b6c97119df09127c42c334a0186417cd36
+          path: mevent-api
+          persist-credentials: false
+      - run: docker compose config
+        working-directory: mevent-infra
+      - run: docker compose up --build --wait
+        working-directory: mevent-infra
+      - run: curl --fail --silent http://127.0.0.1:8787/health | jq -e '.status == "ok" and .liveChain == false'
+      - if: always()
+        run: docker compose down
+        working-directory: mevent-infra
